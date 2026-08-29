@@ -1,0 +1,227 @@
+:root {
+  --bg: #ecf0f1;
+  --white: hsl(0, 0%, 100%);
+  --light-gray: hsl(214, 17%, 92%);
+  --muted: hsl(224, 10%, 45%);
+  --dark-blue: hsl(219, 29%, 14%);
+  --dark-gray: hsl(217, 19%, 35%);
+  --purple: hsl(263, 55%, 52%);
+  --purple-strong: hsl(264, 82%, 80%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font-family: "Barlow Semi Condensed", sans-serif;
+  color: var(--dark-gray);
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+.testimonial-grid {
+  width: min(1110px, calc(100vw - 64px));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "daniel daniel jonathan kira"
+    "jeanette patrick patrick kira";
+  gap: 28px;
+  margin: 48px auto;
+}
+
+.card {
+  position: relative;
+  border-radius: 14px;
+  padding: 28px 30px 24px;
+  box-shadow: 0 18px 28px rgba(17, 24, 39, 0.08);
+  overflow: hidden;
+}
+
+.card--daniel {
+  grid-area: daniel;
+  background: linear-gradient(135deg, #8d4fc2 0%, #7b3fb6 100%);
+  color: var(--white);
+  min-height: 350px;
+}
+
+.card--daniel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 54%;
+  width: 120px;
+  height: 120px;
+  background: url("./images/bg-pattern-quotation.svg") no-repeat center / contain;
+  opacity: 0.32;
+  transform: translateY(-8px);
+}
+
+.card--jonathan {
+  grid-area: jonathan;
+  background: var(--dark-gray);
+  color: var(--white);
+  min-height: 260px;
+}
+
+.card--jeanette {
+  grid-area: jeanette;
+  background: var(--white);
+  color: var(--dark-blue);
+  min-height: 245px;
+}
+
+.card--patrick {
+  grid-area: patrick;
+  background: var(--dark-blue);
+  color: var(--white);
+  min-height: 260px;
+}
+
+.card--kira {
+  grid-area: kira;
+  background: var(--white);
+  color: var(--dark-blue);
+  min-height: 590px;
+}
+
+.person {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.person img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  object-fit: cover;
+}
+
+.card--jeanette .person img,
+.card--kira .person img,
+.card--jeanette .person__meta p,
+.card--kira .person__meta p,
+.card--jeanette h3,
+.card--kira h3,
+.card--jeanette blockquote,
+.card--kira blockquote {
+  color: var(--dark-blue);
+}
+
+.person__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.person__meta h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.person__meta p {
+  font-size: 0.74rem;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.card--daniel .person__meta p,
+.card--jonathan .person__meta p,
+.card--patrick .person__meta p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.card h3 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 18px;
+  font-size: clamp(1.2rem, 1.05vw + 0.85rem, 2rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.card blockquote {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: 0.82;
+}
+
+.card--daniel blockquote,
+.card--jonathan blockquote,
+.card--patrick blockquote {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.card--jeanette blockquote,
+.card--kira blockquote {
+  color: rgba(72, 85, 106, 0.9);
+}
+
+@media (max-width: 960px) {
+  .testimonial-grid {
+    width: min(760px, calc(100vw - 40px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "daniel daniel"
+      "jonathan kira"
+      "jeanette patrick";
+  }
+
+  .card--kira {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 28px 0;
+  }
+
+  .testimonial-grid {
+    width: min(100vw - 30px, 430px);
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "daniel"
+      "jonathan"
+      "jeanette"
+      "patrick"
+      "kira";
+    gap: 22px;
+  }
+
+  .card {
+    min-height: auto;
+    padding: 24px 22px 20px;
+  }
+
+  .card--daniel::before {
+    width: 106px;
+    height: 106px;
+    right: 24px;
+    left: auto;
+  }
+
+  .card h3 {
+    font-size: 1.65rem;
+  }
+}
