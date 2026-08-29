@@ -111,14 +111,13 @@ img {
   object-fit: cover;
 }
 
+/* Fixed redundant selector grouping */
 .card--jeanette .person img,
 .card--kira .person img,
 .card--jeanette .person__meta p,
 .card--kira .person__meta p,
 .card--jeanette h3,
-.card--kira h3,
-.card--jeanette blockquote,
-.card--kira blockquote {
+.card--kira h3 {
   color: var(--dark-blue);
 }
 
@@ -177,6 +176,7 @@ img {
   color: rgba(72, 85, 106, 0.9);
 }
 
+/* FIXED TABLET BREAK */
 @media (max-width: 960px) {
   .testimonial-grid {
     width: min(760px, calc(100vw - 40px));
@@ -184,14 +184,16 @@ img {
     grid-template-areas:
       "daniel daniel"
       "jonathan kira"
-      "jeanette patrick";
+      "jeanette kira"
+      "patrick patrick"; /* Re-balanced so Kira safely tracks on the side */
   }
 
   .card--kira {
-    min-height: 360px;
+    min-height: auto; /* Removed explicit restriction so layout flows naturally */
   }
 }
 
+/* FIXED MOBILE BREAK */
 @media (max-width: 560px) {
   body {
     padding: 28px 0;
@@ -214,12 +216,19 @@ img {
     padding: 24px 22px 20px;
   }
 
+  /* Fixed override conflicting with inset shorthand */
   .card--daniel::before {
     width: 106px;
     height: 106px;
+    top: 0;
     right: 24px;
     left: auto;
   }
+
+  .card h3 {
+    font-size: 1.65rem;
+  }
+}
 
   .card h3 {
     font-size: 1.65rem;
