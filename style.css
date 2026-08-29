@@ -1,11 +1,11 @@
 :root {
-  --bg: #ecf0f1;
+  --bg: #edf2f6; /* Tweaked slightly to match the soft blue-gray background in the image */
   --white: hsl(0, 0%, 100%);
   --light-gray: hsl(214, 17%, 92%);
   --muted: hsl(224, 10%, 45%);
   --dark-blue: hsl(219, 29%, 14%);
   --dark-gray: hsl(217, 19%, 35%);
-  --purple: hsl(263, 55%, 52%);
+  --purple: #7541c8; /* Matched to the exact rich violet in the design image */
   --purple-strong: hsl(264, 82%, 80%);
 }
 
@@ -22,6 +22,7 @@ body {
   background: var(--bg);
   font-family: "Barlow Semi Condensed", sans-serif;
   color: var(--dark-gray);
+  padding: 40px 0;
 }
 
 img {
@@ -29,69 +30,68 @@ img {
   width: 100%;
 }
 
+/* FIXED DESKTOP GRID MAP TO MATCH IMAGE PERFECTLY */
 .testimonial-grid {
-  width: min(1110px, calc(100vw - 64px));
+  width: min(1110px, calc(100vw - 48px));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas:
     "daniel daniel jonathan kira"
-    "jeanette patrick patrick kira";
-  gap: 28px;
-  margin: 48px auto;
+    "daniel daniel patrick  kira"
+    "jeanette jeanette patrick kira";
+  gap: 24px;
+  margin: auto;
 }
 
 .card {
   position: relative;
-  border-radius: 14px;
-  padding: 28px 30px 24px;
-  box-shadow: 0 18px 28px rgba(17, 24, 39, 0.08);
+  border-radius: 8px; /* Softer, exact border radius from the design */
+  padding: 26px 32px 32px;
+  box-shadow: 25px 25px 50px rgba(0, 0, 0, 0.04); /* Exact soft blur shadows from reference image */
   overflow: hidden;
 }
 
 .card--daniel {
   grid-area: daniel;
-  background: linear-gradient(135deg, #8d4fc2 0%, #7b3fb6 100%);
+  background: var(--purple);
   color: var(--white);
-  min-height: 350px;
 }
 
+/* Exact quotation mark icon alignment and scaling from the reference */
 .card--daniel::before {
   content: "";
   position: absolute;
-  inset: 0 auto auto 54%;
-  width: 120px;
-  height: 120px;
-  background: url("./images/bg-pattern-quotation.svg") no-repeat center / contain;
-  opacity: 0.32;
-  transform: translateY(-8px);
+  top: 0;
+  right: 80px;
+  width: 104px;
+  height: 102px;
+  background: url("./images/bg-pattern-quotation.svg") no-repeat top left / contain;
+  opacity: 0.9; /* Made prominent like the image */
+  z-index: 0;
 }
 
 .card--jonathan {
   grid-area: jonathan;
-  background: var(--dark-gray);
+  background: #48556a; /* Exact design slate gray */
   color: var(--white);
-  min-height: 260px;
 }
 
 .card--jeanette {
   grid-area: jeanette;
   background: var(--white);
   color: var(--dark-blue);
-  min-height: 245px;
 }
 
 .card--patrick {
   grid-area: patrick;
-  background: var(--dark-blue);
+  background: #19212e; /* Deep rich midnight dark-blue from image */
   color: var(--white);
-  min-height: 260px;
 }
 
 .card--kira {
   grid-area: kira;
   background: var(--white);
   color: var(--dark-blue);
-  min-height: 590px;
 }
 
 .person {
@@ -100,107 +100,90 @@ img {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .person img {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
   object-fit: cover;
 }
 
-/* Fixed redundant selector grouping */
+/* Keeps avatar borders clean on light cards */
 .card--jeanette .person img,
-.card--kira .person img,
-.card--jeanette .person__meta p,
-.card--kira .person__meta p,
-.card--jeanette h3,
-.card--kira h3 {
-  color: var(--dark-blue);
+.card--kira .person img {
+  border: 1.5px solid transparent;
 }
 
 .person__meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
 .person__meta h2 {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 .person__meta p {
-  font-size: 0.74rem;
-  opacity: 0.7;
+  font-size: 0.68rem;
+  opacity: 0.5;
   font-weight: 500;
-}
-
-.card--daniel .person__meta p,
-.card--jonathan .person__meta p,
-.card--patrick .person__meta p {
-  color: rgba(255, 255, 255, 0.75);
 }
 
 .card h3 {
   position: relative;
   z-index: 1;
-  margin-bottom: 18px;
-  font-size: clamp(1.2rem, 1.05vw + 0.85rem, 2rem);
-  line-height: 1.12;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 .card blockquote {
   position: relative;
   z-index: 1;
-  font-size: 0.82rem;
-  line-height: 1.52;
+  font-size: 0.81rem;
+  line-height: 1.5;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  opacity: 0.82;
 }
 
+/* Light text on dark backgrounds */
 .card--daniel blockquote,
 .card--jonathan blockquote,
 .card--patrick blockquote {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.7);
 }
 
+/* Dark text on light backgrounds */
 .card--jeanette blockquote,
 .card--kira blockquote {
-  color: rgba(72, 85, 106, 0.9);
+  color: rgba(72, 85, 106, 0.7);
 }
 
-/* FIXED TABLET BREAK */
+.card--jeanette h3,
+.card--kira h3 {
+  color: #48556a;
+}
+
+/* TABLET RESPONSIBLE VIEW */
 @media (max-width: 960px) {
   .testimonial-grid {
-    width: min(760px, calc(100vw - 40px));
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "daniel daniel"
       "jonathan kira"
       "jeanette kira"
-      "patrick patrick"; /* Re-balanced so Kira safely tracks on the side */
-  }
-
-  .card--kira {
-    min-height: auto; /* Removed explicit restriction so layout flows naturally */
+      "patrick patrick";
   }
 }
 
-/* FIXED MOBILE BREAK */
-@media (max-width: 560px) {
-  body {
-    padding: 28px 0;
-  }
-
+/* MOBILE RESPONSIVE VIEW */
+@media (max-width: 600px) {
   .testimonial-grid {
-    width: min(100vw - 30px, 430px);
     grid-template-columns: 1fr;
     grid-template-areas:
       "daniel"
@@ -208,29 +191,10 @@ img {
       "jeanette"
       "patrick"
       "kira";
-    gap: 22px;
+    gap: 24px;
   }
 
-  .card {
-    min-height: auto;
-    padding: 24px 22px 20px;
-  }
-
-  /* Fixed override conflicting with inset shorthand */
   .card--daniel::before {
-    width: 106px;
-    height: 106px;
-    top: 0;
     right: 24px;
-    left: auto;
-  }
-
-  .card h3 {
-    font-size: 1.65rem;
-  }
-}
-
-  .card h3 {
-    font-size: 1.65rem;
   }
 }
